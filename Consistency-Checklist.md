@@ -23,7 +23,7 @@ flowchart LR
     C --> D["claim audit"]
     D --> E["simulation controls"]
     E --> F["branch verification"]
-    F --> G["final gate"]
+    F --> G["data audit"]
     G --> H["data audit"]
 ```
 

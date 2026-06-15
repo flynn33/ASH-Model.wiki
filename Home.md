@@ -20,7 +20,7 @@ flowchart TD
     D --> D2["src/simulate.py CSV data"]
     D --> D3["tools/run_simulation_controls.py"]
     E --> E1["Claim-language audit"]
-    E --> E2["Skir final gate"]
+    E --> E2["Required-file gate"]
 ```
 
 ## Start here
