@@ -1,31 +1,61 @@
 # Installation and Setup
 
-Follow the steps below to set up the ASH-Model repository:
+## Requirements
 
-### Prerequisites
-- A TeX distribution (e.g., MikTeX, TexLive) for compiling `.tex` files.
-- Python >= 3.8
-- Recommended Python packages:
-    - `numpy`
-    - `sympy`
-    - `matplotlib`
+- Python 3.10 or newer for local development.
+- A TeX distribution if compiling `latex/main.tex`.
+- Python packages: `numpy`, `matplotlib`, `sympy`, `pytest`.
 
-### Installation
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/flynn33/ASH-Model.git
-    cd ASH-Model
-    ```
+## Clone
 
-2. Install Python dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
+```bash
+git clone https://github.com/flynn33/ASH-Model.git
+cd ASH-Model
+```
 
-3. Compile your TeX files:
-    ```bash
-    cd tex
-    pdflatex ASH_Model_Proofs.tex
-    ```
+## Install Python packages
 
-Your environment is now ready to run simulations or compile derivations.
+```bash
+python -m pip install numpy matplotlib sympy pytest
+```
+
+The repository does not currently require a `requirements.txt` file for the documented validation path.
+
+## Validate
+
+```bash
+python -m compileall .
+python -m pytest -q
+python tools/audit_claims.py
+python tools/run_simulation_controls.py --quick
+python tools/verify_branch.py --required-only
+python tools/audit_simulation_data.py
+```
+
+## Run simulations
+
+```bash
+python simulation.py
+python src/simulate.py
+python tools/run_simulation_controls.py --quick
+```
+
+## Compile the manuscript
+
+```bash
+cd latex
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+## Setup flow
+
+```mermaid
+flowchart LR
+    A["Clone repository"] --> B["Install packages"]
+    B --> C["Run validation"]
+    C --> D["Run simulations"]
+    D --> E["Compile manuscript if needed"]
+```
