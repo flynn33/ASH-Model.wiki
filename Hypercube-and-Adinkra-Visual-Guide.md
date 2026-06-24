@@ -2,6 +2,8 @@
 
 This page explains the visual language used by the ASH Model.
 
+![Hamming shell structure](assets/ash-hamming-shells.svg)
+
 ## 9D hypercube intuition
 
 A 9D binary hypercube can be understood as a graph:
@@ -48,7 +50,9 @@ flowchart LR
 
 ![Adinkra graph](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/adinkra-graph-colored.png)
 
-The graph image is a conceptual visual aid for colored transformation structure.
+The graph image is a conceptual visual aid for colored transformation structure. In the executable scripts, this visual language is represented by binary masks and XOR transformations rather than a full supersymmetry implementation.
+
+![Transformation and evidence pipeline](assets/ash-transform-evidence.svg)
 
 ## Single-bit error visual
 

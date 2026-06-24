@@ -1,8 +1,20 @@
 # ASH Model Wiki
 
-Welcome to the working wiki for the Adinkra-Stabilized Hypercube Model, or ASH Model.
+The Adinkra-Stabilized Hypercube Model, or ASH Model, is a layered cosmological framework built on a finite 9-dimensional binary state space. Its central move is elegant: treat `F2^9` as a complete realm substrate, use adinkra-inspired code transformations as a stabilizing symmetry layer, observe the resulting simulation behavior, and interpret persistence through five formal axioms of existence.
 
-The ASH Model is a theoretical and computational framework for exploring a 9-dimensional binary hypercube as a procedural cosmology. It combines hypercube geometry, adinkra-inspired transformations, doubly-even codeword constraints, simulation data, and modal-logic axioms into one reproducible research surface.
+![ASH Model layered cosmological synthesis](assets/ash-cosmology-synthesis.svg)
+
+The diagram above is the wiki's primary reading map. It shows the model as a synthesis rather than a single simulation:
+
+1. `F2^9` supplies a finite 512-state universe substrate.
+2. Adinkra-inspired masks and doubly-even codeword constraints supply structured transformations.
+3. Agent simulations expose Hamming-weight occupancy behavior and branching analogies.
+4. Five axioms define the interpretive ontology: relation, compressibility, persistence, erasure cost, and self-reference.
+5. The result is a theoretical and computational cosmology model, not an empirical proof of physical cosmology.
+
+For narrow screens, the same structure is summarized as a vertical stack:
+
+![Mobile ASH model stack](assets/ash-mobile-model-stack.svg)
 
 This wiki is organized for three audiences:
 
@@ -58,6 +70,7 @@ flowchart TD
 | [[Introduction to ASH Model|Introduction-to-ASH-Model]] | Conceptual overview and terminology |
 | [[Mathematical Framework|Mathematical-Framework]] | Hypercube, Hamming weights, XOR transforms, codeword constraints |
 | [[Hypercube and Adinkra Visual Guide|Hypercube-and-Adinkra-Visual-Guide]] | Visual explanation of the state space and transformation layer |
+| [[Visual Model Atlas|Visual-Model-Atlas]] | The full explanatory visual system in one place |
 | [[Axioms of Existence|Axioms-of-Existence]] | Five axioms encoded in `axioms-of-existence.json` |
 | [[Research Paper Guide|Research-Paper-Guide]] | How to read and compile the manuscript |
 | [[Simulation Guide|Simulation-Guide]] | How the two simulation scripts differ and when to use each |
@@ -70,13 +83,15 @@ flowchart TD
 
 ## Current claim boundary
 
-The wiki uses precise language:
+This wiki aims to present the model at its proper level of ambition without overstating the evidence:
 
 - The repository implements exploratory simulations over a 9-dimensional binary state space.
 - The simulations produce Gaussian-like occupancy distributions over Hamming-weight planes.
 - The code uses adinkra-inspired XOR transformations and doubly-even codeword examples.
 - The repository does not claim empirical validation of physical cosmology.
 - The research paper and validation reports should be read together: one explains the model, the other checks repository consistency.
+
+![Claim discipline map](assets/ash-validation-map.svg)
 
 ## Reproducible quick check
 

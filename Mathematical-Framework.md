@@ -2,6 +2,8 @@
 
 This page describes the mathematical surface implemented and documented by the repository.
 
+![Hamming shell structure](assets/ash-hamming-shells.svg)
+
 ## State space
 
 The model uses the 9-dimensional binary vector space:
@@ -60,6 +62,8 @@ The plane sizes follow binomial coefficients:
 | 8 | 9 | C(9,8) |
 | 9 | 1 | C(9,9) |
 
+This binomial structure is not a decorative detail. It explains why the middle planes are the natural gravitational center of the model's occupancy visuals. A random population over `F2^9` already has a strong combinatorial reason to concentrate near weights 4 and 5, so simulation claims should always be read against that baseline.
+
 ## XOR transformations
 
 Simulation transformations use XOR, implemented in NumPy as addition modulo 2:
@@ -75,6 +79,8 @@ x -> x xor c
 ```
 
 where `x` is an agent state and `c` is a codeword.
+
+![Transformation and evidence pipeline](assets/ash-transform-evidence.svg)
 
 ## Codeword constraint
 

@@ -2,6 +2,8 @@
 
 The file `axioms-of-existence.json` defines five foundational axioms for the ASH Model. These axioms provide the interpretive layer for existence, persistence, relation, information, and consciousness.
 
+![Axiom foundation](assets/ash-axiom-foundation.svg)
+
 ## Axiom map
 
 ```mermaid

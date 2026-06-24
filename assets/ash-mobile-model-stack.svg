@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1280" viewBox="0 0 820 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile reading stack for the ASH Model</title>
+  <desc id="desc">A portrait diagram stacking the ASH Model layers from finite geometry through interpretation.</desc>
+  <defs>
+    <style>
+      .bg{fill:#fbfaf7}
+      .panel{fill:#fff;stroke:#d6d8da;stroke-width:1.2}
+      .teal{fill:#e8f4f4;stroke:#0a7f87}
+      .gold{fill:#f8eddc;stroke:#b8861f}
+      .red{fill:#f7e9e9;stroke:#b04848}
+      .blue{fill:#e8eef6;stroke:#3c74a5}
+      .gray{fill:#f2f3f4;stroke:#67727d}
+      .title{font-family:Georgia,serif;font-size:36px;fill:#161a20}
+      .subtitle{font-family:Inter,Arial,sans-serif;font-size:17px;fill:#4a5360}
+      .label{font-family:Inter,Arial,sans-serif;font-size:22px;fill:#20242a}
+      .small{font-family:Inter,Arial,sans-serif;font-size:15px;fill:#59636f}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;fill:#20242a}
+      .line{stroke:#67727d;stroke-width:1.6;fill:none}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#67727d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="820" height="1280"/>
+  <text class="title" x="54" y="72">ASH in one vertical reading path</text>
+  <text class="subtitle" x="56" y="108">A mobile-friendly model stack: each layer adds structure without replacing the previous layer.</text>
+
+  <g transform="translate(70,155)">
+    <rect class="teal" x="0" y="0" width="680" height="150" rx="16"/>
+    <text class="label" x="34" y="48">1. Finite universe substrate</text>
+    <text class="mono" x="34" y="84">F2^9, 2^9 = 512 states</text>
+    <text class="small" x="34" y="118">Every realm is a 9-bit vector in a complete hypercube state space.</text>
+  </g>
+  <path class="line" d="M410,318 L410,365" marker-end="url(#arrow)"/>
+
+  <g transform="translate(70,380)">
+    <rect class="gold" x="0" y="0" width="680" height="150" rx="16"/>
+    <text class="label" x="34" y="48">2. Stabilizing transformation layer</text>
+    <text class="mono" x="34" y="84">x -> x xor c; wt(c)=0 mod 4</text>
+    <text class="small" x="34" y="118">Adinkra-inspired masks and doubly-even codeword constraints structure movement.</text>
+  </g>
+  <path class="line" d="M410,543 L410,590" marker-end="url(#arrow)"/>
+
+  <g transform="translate(70,605)">
+    <rect class="panel" x="0" y="0" width="680" height="150" rx="16"/>
+    <text class="label" x="34" y="48">3. Simulation evidence</text>
+    <text class="mono" x="34" y="84">agents, noise, Hamming-weight occupancy</text>
+    <text class="small" x="34" y="118">Executable scripts produce histogram and CSV surfaces that can be audited.</text>
+  </g>
+  <path class="line" d="M410,768 L410,815" marker-end="url(#arrow)"/>
+
+  <g transform="translate(70,830)">
+    <rect class="blue" x="0" y="0" width="680" height="150" rx="16"/>
+    <text class="label" x="34" y="48">4. Axiom foundation</text>
+    <text class="mono" x="34" y="84">A1 relation; A2 compression; A3 persistence; A4 erasure; A5 self-reference</text>
+    <text class="small" x="34" y="118">The axioms define what existence and consciousness mean inside the interpretation.</text>
+  </g>
+  <path class="line" d="M410,993 L410,1040" marker-end="url(#arrow)"/>
+
+  <g transform="translate(70,1055)">
+    <rect class="red" x="0" y="0" width="680" height="150" rx="16"/>
+    <text class="label" x="34" y="48">5. Cosmological interpretation with boundary</text>
+    <text class="mono" x="34" y="84">theoretical + computational, not empirical proof</text>
+    <text class="small" x="34" y="118">The model is ambitious, but the wiki keeps evidence and interpretation distinct.</text>
+  </g>
+</svg>

@@ -2,6 +2,8 @@
 
 The repository exposes two simulation entry points with different goals.
 
+![Transformation and evidence pipeline](assets/ash-transform-evidence.svg)
+
 ## Script comparison
 
 | Script | Goal | Agents | Ticks | Primary output |
@@ -110,6 +112,8 @@ mean = 9 * 0.5 = 4.5
 ```
 
 This is why validation reports describe Gaussian-like occupancy centered near planes 4 and 5.
+
+![Hamming shell structure](assets/ash-hamming-shells.svg)
 
 ## Regeneration workflow
 

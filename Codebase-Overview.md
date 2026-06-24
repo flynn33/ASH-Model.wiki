@@ -2,6 +2,8 @@
 
 The repository is a compact research codebase with paper artifacts, simulation scripts, validation tools, figures, and project governance files.
 
+![Claim discipline map](assets/ash-validation-map.svg)
+
 ## Repository map
 
 ```mermaid

@@ -1,6 +1,6 @@
 # Introduction to ASH Model
 
-The Adinkra-Stabilized Hypercube Model is an exploratory framework that treats a 9-dimensional binary hypercube as a structured state space for procedural cosmology.
+The Adinkra-Stabilized Hypercube Model is an exploratory cosmological framework that treats a 9-dimensional binary hypercube as a structured realm space. The model is not merely "a simulation in nine dimensions." It is a layered construction that connects several mathematical and physical languages into one finite, executable surface.
 
 At the computational level, the model is concrete:
 
@@ -10,7 +10,9 @@ At the computational level, the model is concrete:
 - transformations are represented with XOR operations;
 - simulations track how agent populations move across the Hamming-weight planes.
 
-At the interpretive level, the model connects those mechanics to adinkra-inspired symmetry, error-correcting code language, L-system branching, and modal-logic axioms of existence.
+At the interpretive level, the model connects those mechanics to adinkra-inspired symmetry, error-correcting code language, L-system branching, string-theory dimensional context, and modal-logic axioms of existence.
+
+![ASH layered synthesis](assets/ash-cosmology-synthesis.svg)
 
 ## Layered model
 
@@ -33,6 +35,16 @@ flowchart TB
     A --> B
     B --> C
 ```
+
+This layered structure matters because each layer answers a different question:
+
+| Layer | Question it answers |
+|---|---|
+| Hypercube geometry | What is the finite state space? |
+| Code and symmetry | What transformations preserve intended structure? |
+| Simulation dynamics | What behavior appears when agents move through the space? |
+| Axiom foundation | What makes a pattern count as persistent or existent? |
+| Cosmological interpretation | How can these layers be read as a procedural cosmology? |
 
 ## Core vocabulary
 
@@ -71,6 +83,8 @@ The wiki distinguishes implementation from interpretation:
 | Hamming-weight distributions are Gaussian-like in validation snapshots | Supported by validation reports and data audit |
 | The axioms provide a modal-logic interpretive foundation | Encoded in `axioms-of-existence.json` |
 | The model is an empirically validated physical cosmology | Not established by the repository |
+
+![Claim discipline map](assets/ash-validation-map.svg)
 
 ## Read next
 

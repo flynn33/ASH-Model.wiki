@@ -2,6 +2,8 @@
 
 This page collects the commands and evidence used to verify the repository.
 
+![Claim discipline map](assets/ash-validation-map.svg)
+
 ## Validation stack
 
 ```mermaid

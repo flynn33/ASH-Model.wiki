@@ -2,6 +2,8 @@
 
 The ASH Model is an exploratory framework. Its strongest value is as a structured environment for testing ideas that connect high-dimensional binary geometry, code-like transformations, simulation dynamics, and formal axioms.
 
+![ASH layered synthesis](assets/ash-cosmology-synthesis.svg)
+
 ## Application map
 
 ```mermaid

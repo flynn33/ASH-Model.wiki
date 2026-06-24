@@ -10,6 +10,7 @@
 
 - [[Mathematical Framework|Mathematical-Framework]]
 - [[Hypercube and Adinkra Visual Guide|Hypercube-and-Adinkra-Visual-Guide]]
+- [[Visual Model Atlas|Visual-Model-Atlas]]
 - [[Axioms of Existence|Axioms-of-Existence]]
 - [[Research Paper Guide|Research-Paper-Guide]]
 - [[Theoretical Applications|Theoretical-Applications]]

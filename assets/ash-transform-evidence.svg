@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="820" viewBox="0 0 1320 820" role="img" aria-labelledby="title desc">
+  <title id="title">ASH transformation and evidence pipeline</title>
+  <desc id="desc">A diagram showing XOR codeword transforms, optional bit-flip noise, L-system branching, and the final Hamming-weight distribution evidence.</desc>
+  <defs>
+    <style>
+      .bg{fill:#fbfaf7}
+      .panel{fill:#fff;stroke:#d6d8da;stroke-width:1.2}
+      .soft{fill:#f4f7f7;stroke:#d6d8da;stroke-width:1}
+      .ink{fill:#20242a}
+      .muted{fill:#59636f}
+      .title{font-family:Georgia,serif;font-size:34px;fill:#161a20}
+      .subtitle{font-family:Inter,Arial,sans-serif;font-size:16px;fill:#4a5360}
+      .label{font-family:Inter,Arial,sans-serif;font-size:18px;fill:#20242a}
+      .small{font-family:Inter,Arial,sans-serif;font-size:13px;fill:#59636f}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;fill:#20242a}
+      .bit0{fill:#f8f4ef;stroke:#c5b8ad}
+      .bit1{fill:#dfecee;stroke:#0a7f87}
+      .code{fill:#f8eddc;stroke:#b8861f}
+      .line{stroke:#67727d;stroke-width:1.8;fill:none}
+      .teal{stroke:#0a7f87;stroke-width:2;fill:none}
+      .gold{stroke:#b8861f;stroke-width:2;fill:none}
+      .crimson{stroke:#b04848;stroke-width:2;fill:none}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#67727d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1320" height="820"/>
+  <text class="title" x="58" y="68">Dynamics: transforms, noise, branching, and observed occupancy</text>
+  <text class="subtitle" x="60" y="101">The repository evidence is computational: executable rules produce inspectable data and figures.</text>
+
+  <g transform="translate(60,145)">
+    <rect class="panel" x="0" y="0" width="1200" height="190" rx="10"/>
+    <text class="label" x="28" y="38">1. Codeword XOR transform</text>
+    <text class="small" x="28" y="63">Implemented as addition modulo 2: agents = (agents + code) % 2</text>
+    <g transform="translate(40,92)">
+      <text class="mono" x="0" y="-16">state x</text>
+      <g>
+        <rect class="bit1" x="0" y="0" width="44" height="44" rx="5"/><text class="mono" x="17" y="28">1</text>
+        <rect class="bit0" x="50" y="0" width="44" height="44" rx="5"/><text class="mono" x="67" y="28">0</text>
+        <rect class="bit1" x="100" y="0" width="44" height="44" rx="5"/><text class="mono" x="117" y="28">1</text>
+        <rect class="bit0" x="150" y="0" width="44" height="44" rx="5"/><text class="mono" x="167" y="28">0</text>
+        <rect class="bit0" x="200" y="0" width="44" height="44" rx="5"/><text class="mono" x="217" y="28">0</text>
+        <rect class="bit1" x="250" y="0" width="44" height="44" rx="5"/><text class="mono" x="267" y="28">1</text>
+        <rect class="bit0" x="300" y="0" width="44" height="44" rx="5"/><text class="mono" x="317" y="28">0</text>
+        <rect class="bit1" x="350" y="0" width="44" height="44" rx="5"/><text class="mono" x="367" y="28">1</text>
+        <rect class="bit0" x="400" y="0" width="44" height="44" rx="5"/><text class="mono" x="417" y="28">0</text>
+      </g>
+      <text class="mono" x="485" y="28">xor</text>
+      <g transform="translate(550,0)">
+        <text class="mono" x="0" y="-16">code c, wt(c)=4</text>
+        <rect class="code" x="0" y="0" width="44" height="44" rx="5"/><text class="mono" x="17" y="28">1</text>
+        <rect class="code" x="50" y="0" width="44" height="44" rx="5"/><text class="mono" x="67" y="28">1</text>
+        <rect class="code" x="100" y="0" width="44" height="44" rx="5"/><text class="mono" x="117" y="28">1</text>
+        <rect class="code" x="150" y="0" width="44" height="44" rx="5"/><text class="mono" x="167" y="28">1</text>
+        <rect class="bit0" x="200" y="0" width="44" height="44" rx="5"/><text class="mono" x="217" y="28">0</text>
+        <rect class="bit0" x="250" y="0" width="44" height="44" rx="5"/><text class="mono" x="267" y="28">0</text>
+        <rect class="bit0" x="300" y="0" width="44" height="44" rx="5"/><text class="mono" x="317" y="28">0</text>
+        <rect class="bit0" x="350" y="0" width="44" height="44" rx="5"/><text class="mono" x="367" y="28">0</text>
+        <rect class="bit0" x="400" y="0" width="44" height="44" rx="5"/><text class="mono" x="417" y="28">0</text>
+      </g>
+      <path class="line" d="M1012,22 C1044,22 1054,22 1084,22" marker-end="url(#arrow)"/>
+      <text class="mono" x="1100" y="28">x xor c</text>
+    </g>
+  </g>
+
+  <g transform="translate(60,370)">
+    <rect class="panel" x="0" y="0" width="360" height="310" rx="10"/>
+    <text class="label" x="24" y="38">2. Noise injection</text>
+    <text class="small" x="24" y="62">simulation.py optionally flips one bit</text>
+    <g transform="translate(34,110)">
+      <rect class="bit0" x="0" y="0" width="42" height="42" rx="5"/><text class="mono" x="16" y="27">0</text>
+      <rect class="bit0" x="48" y="0" width="42" height="42" rx="5"/><text class="mono" x="64" y="27">0</text>
+      <rect class="bit1" x="96" y="0" width="42" height="42" rx="5"/><text class="mono" x="112" y="27">1</text>
+      <rect class="bit0" x="144" y="0" width="42" height="42" rx="5"/><text class="mono" x="160" y="27">0</text>
+      <rect class="bit1" x="192" y="0" width="42" height="42" rx="5"/><text class="mono" x="208" y="27">1</text>
+      <rect class="bit0" x="240" y="0" width="42" height="42" rx="5"/><text class="mono" x="256" y="27">0</text>
+      <path class="crimson" d="M213,48 L213,106" marker-end="url(#arrow)"/>
+      <text class="small" x="128" y="132">single-coordinate perturbation</text>
+      <rect class="bit0" x="192" y="156" width="42" height="42" rx="5"/><text class="mono" x="208" y="183">0</text>
+    </g>
+  </g>
+
+  <g transform="translate(480,370)">
+    <rect class="panel" x="0" y="0" width="360" height="310" rx="10"/>
+    <text class="label" x="24" y="38">3. L-system branching</text>
+    <text class="small" x="24" y="62">src/simulate.py grows branches every 100 ticks</text>
+    <g transform="translate(48,108)">
+      <path class="gold" d="M132,150 L132,108 M132,108 L88,72 M132,108 L176,72 M88,72 L60,40 M88,72 L104,40 M176,72 L160,40 M176,72 L204,40"/>
+      <circle cx="132" cy="150" r="5" fill="#b8861f"/>
+      <circle cx="132" cy="108" r="5" fill="#b8861f"/>
+      <circle cx="88" cy="72" r="4" fill="#b8861f"/>
+      <circle cx="176" cy="72" r="4" fill="#b8861f"/>
+      <text class="mono" x="10" y="172">F -> F, F+, F-</text>
+      <text class="small" x="10" y="198">symbolic branching, not quantum amplitude</text>
+    </g>
+  </g>
+
+  <g transform="translate(900,370)">
+    <rect class="panel" x="0" y="0" width="360" height="310" rx="10"/>
+    <text class="label" x="24" y="38">4. Occupancy evidence</text>
+    <text class="small" x="24" y="62">Audit reads data/simulation-results.csv</text>
+    <g transform="translate(52,105)">
+      <line x1="0" y1="170" x2="250" y2="170" stroke="#7b858f"/>
+      <line x1="0" y1="20" x2="0" y2="170" stroke="#7b858f"/>
+      <rect x="10" y="159" width="16" height="11" fill="#dfecee" stroke="#0a7f87"/>
+      <rect x="36" y="132" width="16" height="38" fill="#dfecee" stroke="#0a7f87"/>
+      <rect x="62" y="82" width="16" height="88" fill="#dfecee" stroke="#0a7f87"/>
+      <rect x="88" y="20" width="16" height="150" fill="#0a7f87"/>
+      <rect x="114" y="24" width="16" height="146" fill="#0a7f87"/>
+      <rect x="140" y="90" width="16" height="80" fill="#dfecee" stroke="#0a7f87"/>
+      <rect x="166" y="126" width="16" height="44" fill="#dfecee" stroke="#0a7f87"/>
+      <rect x="192" y="160" width="16" height="10" fill="#dfecee" stroke="#0a7f87"/>
+      <rect x="218" y="166" width="16" height="4" fill="#dfecee" stroke="#0a7f87"/>
+      <text class="small" x="68" y="206">Hamming planes 1..9</text>
+      <text class="mono" x="32" y="-6">center near 4-5</text>
+    </g>
+  </g>
+
+  <g transform="translate(60,720)">
+    <rect x="0" y="0" width="1200" height="54" rx="8" fill="#f7f3ea" stroke="#d6caa9"/>
+    <text class="small" x="22" y="24">Evidence role: mechanism pipeline. It shows executable repository behavior, not empirical proof of physical cosmology.</text>
+    <text class="mono" x="22" y="42">simulation.py; src/simulate.py; tools/audit_simulation_data.py; data/simulation-results.csv</text>
+  </g>
+</svg>
