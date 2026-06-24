@@ -6,26 +6,30 @@
 - [[Getting Started|Getting-Started]]
 - [[Introduction|Introduction-to-ASH-Model]]
 
-## Model
+## Core
 
 - [[Mathematical Framework|Mathematical-Framework]]
-- [[Hypercube and Adinkra Visual Guide|Hypercube-and-Adinkra-Visual-Guide]]
+- [[Finite-Observer Physics|Finite-Observer-Physics]]
+- [[Evidence and Artifacts|Evidence-and-Artifacts]]
+- [[Hypercube and Adinkra Guide|Hypercube-and-Adinkra-Visual-Guide]]
 - [[Visual Model Atlas|Visual-Model-Atlas]]
-- [[Axioms of Existence|Axioms-of-Existence]]
-- [[Research Paper Guide|Research-Paper-Guide]]
-- [[Theoretical Applications|Theoretical-Applications]]
-
-## Running and Verifying
-
 - [[Simulation Guide|Simulation-Guide]]
+
+## Validation
+
 - [[Validation and Data Audit|Validation-and-Data-Audit]]
-- [[Examples and Tutorials|Examples-and-Tutorials]]
+- [[Consistency Checklist|Consistency-Checklist]]
+- [[Science Roadmap|Science-Roadmap]]
 
 ## Repository
 
-- [[Codebase Overview|Codebase-Overview]]
 - [[Repository Structure|Repository-Structure]]
-- [[Governance and Discussions|Governance-and-Discussions]]
+- [[Codebase Overview|Codebase-Overview]]
+- [[Examples and Tutorials|Examples-and-Tutorials]]
+- [[Theoretical Applications|Theoretical-Applications]]
+- [[Research Paper Guide|Research-Paper-Guide]]
+- [[Axioms of Existence|Axioms-of-Existence]]
 - [[Contributing Guidelines|Contributing-Guidelines]]
+- [[Governance and Discussions|Governance-and-Discussions]]
 - [[License and Use|License-and-Use]]
-- [[References and Further Reading|References-and-Further-Reading]]
+- [[References|References-and-Further-Reading]]

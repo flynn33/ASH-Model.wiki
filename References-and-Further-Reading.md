@@ -1,63 +1,26 @@
 # References and Further Reading
 
-This page points to repository references and reading paths. For formal bibliography entries, use `latex/references.bib`.
-
-## Repository references
+## Repository sources
 
 | Source | Purpose |
 |---|---|
-| `docs/ASH-research-paper.md` | Markdown manuscript |
-| `latex/main.tex` | LaTeX manuscript source |
-| `latex/references.bib` | Active bibliography |
-| `axioms-of-existence.json` | Formal axiom definitions |
-| `docs/mathematical-accuracy-review.md` | Formula and implementation review |
-| `docs/consistency-validation-report.md` | Cross-file consistency review |
-| `docs/data-accuracy-audit.md` | Data audit report |
+| `README.md` | public entry point |
+| `docs/canonical-computational-specification.md` | normative mapping specification |
+| `docs/mathematical-proof.md` | proof narrative |
+| `proofs/computational-certificate.json` | machine-readable proof evidence |
+| `docs/final-live-repository-audit.md` | repository-readiness audit |
+| `docs/ash-physics-validation/README.md` | science validation program |
+| `validation/status.json` | implementation and blocker status |
 
-## Topic reading paths
+## Citation
 
-### Supersymmetry and adinkras
+Use `CITATION.cff` as the citation source of record.
 
-Start with:
+## Reading order
 
-- `docs/ASH-research-paper.md`
-- `latex/references.bib`
-- [[Hypercube and Adinkra Visual Guide|Hypercube-and-Adinkra-Visual-Guide]]
-
-### Hypercubes and Hamming geometry
-
-Start with:
-
-- [[Mathematical Framework|Mathematical-Framework]]
-- `simulation.py`
-- `src/simulate.py`
-
-### Simulation and validation
-
-Start with:
-
-- [[Simulation Guide|Simulation-Guide]]
-- [[Validation and Data Audit|Validation-and-Data-Audit]]
-- `tools/audit_simulation_data.py`
-
-### Axioms and ontology
-
-Start with:
-
-- [[Axioms of Existence|Axioms-of-Existence]]
-- `axioms-of-existence.json`
-- the Discussion section of `docs/ASH-research-paper.md`
-
-## External reference categories
-
-The paper bibliography covers:
-
-| Area | Examples of referenced topics |
-|---|---|
-| Adinkras | graphical technology for supersymmetric representation theory |
-| Error correction | quantum error correction and code-theoretic framing |
-| String theory | critical dimensions and anomaly cancellation context |
-| Lattices | E8 and Leech lattice context |
-| Procedural generation | branching and simulation analogies |
-
-Use the `.bib` file rather than this wiki page as the citation source of record.
+1. README
+2. canonical computational specification
+3. mathematical proof
+4. final live repository audit
+5. ASH-Physics validation package
+6. wiki science roadmap
