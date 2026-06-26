@@ -1,8 +1,20 @@
 # Validation and Data Audit
 
-This page records how to audit the repository before relying on a claim. The audit path separates finite proof checks, deterministic artifact checks, tests, language gates, and research blockers.
+## Validation stack
 
-## Current Command Set
+```mermaid
+flowchart TD
+    A["Repository checkout"] --> B["Install editable package"]
+    B --> C["Generate artifact manifests"]
+    C --> D["Run proof suite"]
+    D --> E["Run tests"]
+    E --> F["Verify repository manifests"]
+    F --> G["Validate data manifest"]
+    G --> H["Check generated-output drift"]
+    H --> I["Run repository and readiness gates"]
+```
+
+## Current command set
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -15,41 +27,43 @@ python docs/ash-physics-validation/scripts/check_claim_language.py .
 python docs/ash-physics-validation/scripts/check_sensitive_language.py .
 python docs/ash-physics-validation/scripts/run_repository_gate.py .
 python tools/validate_json_assets.py .
+python tools/validate_data_manifest.py --manifest data/manifests/data_manifest.json
 python tools/check_generated_outputs.py . --include-manuscript
+python tools/audit_physics_readiness.py . --expect-open --write-json docs/remediation/physics-readiness.json
 python tools/audit_live_repository_readiness.py .
-python -m compileall -q simulation.py src tools scripts docs/ash-physics-validation/scripts
-git diff --check
+python tools/final_repository_audit.py . --write-json docs/remediation/final-remediation-evidence.json
 ```
 
-## Test Suite Snapshot
+## Current result
 
-The current merged repository collects 104 test items across 17 test files. The suite includes finite algebra, mapping, simulation, finite-observer physics, empirical bridge contracts, standard-baseline mechanics, prediction-ledger mechanics, sector mixing, background bridge remediation, repository claims, repository integrity, and contributor identity checks.
+| Check | Result |
+|---|---|
+| Proof suite | all checks pass |
+| Tests | 143 collected tests |
+| Repository verifier | no mismatches |
+| JSON schema validation | pass |
+| Data manifest validation | pass |
+| Generated-output check | pass |
+| Live repository readiness | pass |
+| Physics readiness | not ready; finite R010/R011 scopes are complete, but physical calibration, background dynamics, physical perturbation, external-likelihood, empirical-validation, locked-prediction, and model-closure gates remain open or blocked |
 
-## Audit Matrix
+## Current finite validation coverage
 
-| Audit area | Command or file | What it verifies |
-|---|---|---|
-| Artifact generation | `tools/generate_artifacts.py` | Data and figure outputs are reproducible |
-| Manuscript inputs | `tools/build_manuscript.py` | Manuscript source-input manifest is current |
-| Finite proof certificate | `tools/run_proof_suite.py` | Exact algebra and finite-observer checks |
-| Tests | `python -m pytest` | Unit, regression, and repository tests |
-| Repository gate | `tools/verify_repository.py` | Version, artifact, proof, and claim consistency |
-| JSON assets | `tools/validate_json_assets.py` | Schema and parse checks |
-| Generated-output drift | `tools/check_generated_outputs.py . --include-manuscript` | Artifact reproducibility against tracked files |
-| Readiness audit | `tools/audit_live_repository_readiness.py .` | Repository readiness with science blockers preserved |
+| Area | Test or gate |
+|---|---|
+| Finite algebra and decoder | `tests/test_bits_hypercube.py`, `tests/test_code.py`, `tools/run_proof_suite.py` |
+| Finite-observer physics | `tests/test_physics.py`, `tests/test_empirical_bridge.py`, `tests/test_cosmology.py` |
+| R-007 perturbation sector | `tests/test_linear_perturbations.py` |
+| R-008 branch measure | `tests/test_branch_measure.py` |
+| R-009 observer commitment | `tests/test_observer_commitment.py` |
+| R-010 unit bridge | `tests/test_unit_bridge.py` |
+| R-011 finite-observer hierarchy | `tests/test_finite_observer_limit.py` |
+| Data governance | `tools/validate_data_manifest.py --manifest data/manifests/data_manifest.json` |
+| Publication drift | `tools/check_generated_outputs.py . --include-manuscript` |
 
-## Pass 003 Audit Result
+## Audit files
 
-`validation/background_bridge/pass_003/outputs/validation_summary.json` reports all acceptance checks true for synthetic recovery and numerical diagnostics. This result is scoped to synthetic data and does not include external datasets.
-
-## Data Integrity Rules
-
-- Prefer hash-bound repository files over copied summaries.
-- Prefer current command output over older audit counts.
-- Treat all physical and cosmological claims as bounded by the latest `SCIENTIFIC_STATUS.md` and readiness audit.
-- Treat the prediction ledger as empty until a locked entry exists.
-- Treat external validation as blocked until data products, covariance sources, and matched baselines are committed.
-
-## Known Stale Surface
-
-Some historical audit documents intentionally preserve older command outputs. Use them as history, not as the current test count, when newer merged tests exist.
+- `docs/final-live-repository-audit.md`
+- `docs/remediation/final-remediation-evidence.json`
+- `docs/remediation/physics-readiness.json`
+- `validation/status.json`

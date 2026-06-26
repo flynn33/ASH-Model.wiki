@@ -1,63 +1,49 @@
 # ASH Model Wiki
 
-Welcome to the public technical wiki for the Adinkra-Stabilized Hypercube Model (ASH Model). This wiki summarizes the current merged repository state from `main` commit `b6bd95655cbb1bd4d6f8b438cc2107df76deb94c` and reference implementation version `1.1.0`.
+The Adinkra-Stabilized Hypercube Model is a finite-state reference framework for verified 9-bit hypercube mathematics, a parity-explicit `[9,4,4]` code, Adinkra/Garden algebra checks, deterministic state mapping, controlled evidence artifacts, and a conservative finite-observer physics layer.
 
-ASH is a finite-state reference framework built around a 9-bit hypercube, a parity-explicit doubly-even `[9,4,4]` code, Adinkra quotient structure, deterministic image/video state mapping, exhaustive proof checks, and a conservative finite-observer physics layer. The newest merged work adds sector-mixing resolution pass 002 and background-bridge pass 003 synthetic diagnostics.
+## Current status
 
-## Current Status
-
-| Area | Current repository status | Primary evidence |
+| Layer | Status | Evidence |
 |---|---|---|
-| Finite ASH mathematics | Verified finite algebra | `proofs/computational-certificate.md`, `tests/test_code.py`, `tests/test_projection_adinkra.py` |
-| State mapping pipeline | Deterministic reference implementation | `src/ash_model/`, `config/ash_mapping_v1.json`, `tests/test_features.py` |
-| Finite-observer physics | Implemented finite-state stochastic layer | `src/ash_model/physics.py`, `tests/test_physics.py` |
-| Sector mixing | Implemented finite payload-sector workbench | `tests/test_sector_mixing.py`, `proofs/sector-mixing-resolution.md` |
-| Background bridge | Synthetic recovery and diagnostics only | `src/ash_model/background_bridge.py`, `validation/background_bridge/pass_003/` |
-| Prediction ledger | Locking mechanics present; no external prediction locked | `predictions/prediction-ledger.json`, `tests/test_prediction_ledger.py` |
-| External cosmology | Open research gate | `docs/ash-cosmology/background-bridge/pass-003/SCIENTIFIC_STATUS.md` |
+| Finite ASH mathematics | Verified | `proofs/computational-certificate.json`, `tests/` |
+| Mapping and pipeline semantics | Verified reference implementation | `src/ash_model/`, `config/ash_mapping_v1.json` |
+| Evidence artifacts | Hash-bound and repository-checked | `proofs/artifact-manifest.json` |
+| ASH-Physics finite-observer layer | Implemented finite-state theory through R-011 | `src/ash_model/physics.py`, `src/ash_model/unit_bridge.py`, `src/ash_model/finite_observer_limit.py` |
+| Synthetic unit-bearing bridge | Complete as R-010 workbench | `docs/ash-cosmology/unit-bridge/roadmap-010/`, `validation/unit-bridge/roadmap-010/outputs/verification.json` |
+| Finite-observer hierarchy | Complete as R-011 finite route | `docs/ash-cosmology/finite-observer-limit/roadmap-011/`, `validation/finite-observer-limit/roadmap-011/outputs/verification.json` |
+| Physical cosmology | Open science work | `ROADMAP.md`, `docs/remediation/physics-readiness.json` |
+| Locked predictions | Not yet present | `predictions/prediction-ledger.json` |
 
-## Repository Snapshot
-
-| Snapshot item | Value |
-|---|---:|
-| Tracked files read for this publication | 282 |
-| Text files | 271 |
-| Binary files | 11 |
-| Snapshot bytes | 5,749,491 |
-| Test files | 17 |
-| Collected test items | 104 |
-| Live wiki target | `ASH-Model.wiki` on `master` |
-
-## Orientation Map
+## Reading map
 
 ```mermaid
 flowchart TD
-    H["F_2^9 state space"] --> P["Parity-valid 256-state hyperplane"]
-    P --> C["Doubly-even rank-4 code"]
-    C --> Q["Code orbits and quotient structure"]
-    Q --> G["Adinkra and Garden checks"]
-    P --> K["Finite-observer pair-flip dynamics"]
-    K --> S["Sector-mixing workbench"]
-    K --> B["Background bridge diagnostics"]
-    B --> O["Open external validation gates"]
+    A["Start: verified finite core"] --> B["Mathematical Framework"]
+    B --> C["Finite-Observer Physics"]
+    C --> D["Roadmap 010 Unit Bridge"]
+    C --> E["Roadmap 011 Finite-Observer Limit"]
+    D --> F["Evidence and Artifacts"]
+    E --> F
+    F --> G["Validation and Data Audit"]
+    G --> H["Roadmap Tracker"]
+    H --> I["Science Roadmap"]
 ```
 
-## First Reading Path
+## Core facts
 
-1. Start with [Introduction to ASH Model](Introduction-to-ASH-Model) for the claim boundary.
-2. Read [Mathematical Framework](Mathematical-Framework) for the finite algebra.
-3. Read [Finite-Observer Physics](Finite-Observer-Physics) for the implemented stochastic layer.
-4. Read [ASH Physics Sector Mixing](ASH-Physics-Sector-Mixing) for pass 002.
-5. Read [Background Bridge Pass 003](Background-Bridge-Pass-003) for synthetic diagnostics and remaining blockers.
-6. Use [Validation and Data Audit](Validation-and-Data-Audit) before citing any result.
+- The state space is `F_2^9`, with 512 states.
+- The application-valid hyperplane has 256 parity-valid states.
+- Coordinate 9 is an active parity/integrity coordinate.
+- The rank-four code is doubly even with parameters `[9,4,4]`.
+- The nine-dimensional code is not self-dual.
+- Puncturing the invariant coordinate yields a self-dual doubly-even `[8,4,4]` code.
+- Single-bit correction is a decoder result, not an automatic simulation effect.
+- Bell-shaped Hamming histograms are controlled finite-hypercube baselines, not standalone evidence for physical cosmology.
+- Roadmap 010 maps finite observer summaries to synthetic SI-unit proxy columns under a fiducial calibration contract.
+- Roadmap 011 verifies a nested finite-observer hierarchy over odd levels `1,3,5,7,9` with projective consistency, uniform fibers, finite cones, event non-expansion, and generated figures.
 
-## Visual Summary
-
-![Hypercube projection](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/hypercube-3d-projection.png)
-
-![Adinkra graph](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/adinkra-graph-colored.png)
-
-## Verification Quick Start
+## Verification quick start
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -66,8 +52,8 @@ python tools/build_manuscript.py
 python tools/run_proof_suite.py
 python -m pytest
 python tools/verify_repository.py
+python tools/validate_data_manifest.py --manifest data/manifests/data_manifest.json
+python tools/check_generated_outputs.py . --include-manuscript
 ```
 
-## Claim Boundary
-
-The repository verifies the finite ASH algebra, executable mapping semantics, finite-observer stochastic mechanics, sector-mixing workbench, and synthetic background-bridge diagnostics. It does not establish observed spacetime dynamics, measured cosmology, quantum measurement, a unit-bearing bridge to external data, or locked prospective predictions.
+The repository currently verifies 143 collected tests plus proof-suite, manifest, generated-output, and repository-gate checks. The strongest roadmap summary is `ROADMAP.md`; the strongest repository-readiness audit remains `docs/final-live-repository-audit.md`, with R010/R011 post-audit work now represented by the roadmap tracker, proof certificate, data manifest, validation JSON, and merged CI checks.

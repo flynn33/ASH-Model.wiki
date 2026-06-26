@@ -1,53 +1,61 @@
 # Science Roadmap
 
-The repository has moved beyond the initial finite algebra into finite-observer mechanics and synthetic diagnostics. The next science work must still pass stronger gates before the project can claim external physical validation.
+The finite repository layer is ready through Roadmap 011. The physical science program remains open.
 
-## Completed Repository Gates
+## Current roadmap state
 
-| Gate | Status |
-|---|---|
-| Finite ASH algebra | Complete |
-| Deterministic mapping pipeline | Complete |
-| Proof certificate and artifact manifests | Complete |
-| Finite-observer stochastic layer | Complete for finite scope |
-| Empirical calibration contract | Complete as a mechanics contract |
-| Prediction-ledger hash mechanics | Complete as a mechanics contract |
-| Sector-mixing workbench | Complete for finite workbench scope |
-| Background-bridge synthetic diagnostics | Complete for synthetic scope |
-
-## Open Science Gates
-
-| Gate | Current blocker |
-|---|---|
-| Physical calibration | No reviewed constants mapping finite observables to measured spacetime, fields, or data products |
-| Spacetime interpretation | No metric, light-cone, or relativistic geometry theorem derived from the finite event graph |
-| Unit-bearing bridge | No committed map from finite spectra to measured time, distance, or expansion |
-| Gauge and degrees of freedom | No physical degrees-of-freedom map for continuum interpretation |
-| Standard cosmology limit | Reference comparator exists, but no ASH-derived standard limit is proven |
-| External data | No committed BAO, SNe, CMB, matter-power, or perturbation likelihood data products |
-| Prediction program | No locked prospective or held-out scientific prediction |
-
-## Roadmap Flow
+| Roadmap band | Status | Meaning |
+|---|---|---|
+| R-001 to R-006 | Complete | Finite core, finite-observer physics layer, prediction-ledger mechanics, sector-mixing workbench, background-bridge diagnostics, and data governance. |
+| R-007 | Complete finite perturbation sector | Quotient Walsh-shell mathematics and finite transfer artifacts only. |
+| R-008 | Complete finite branch-measure law | Finite normalization law only; no Born-rule proof. |
+| R-009 | Complete finite observer-commitment workbench | Committed-memory and branch-separation checks only. |
+| R-010 | Complete synthetic unit-bearing bridge | Fiducial proxy observables only; no reviewed physical calibration. |
+| R-011 | Complete finite-observer limit route | Nested finite hierarchy only; no differentiable continuum or physical metric. |
+| R-012 to R-016 | Open or blocked | Requires derivations, calibration, solvers, external validation, locked predictions, and model closure. |
 
 ```mermaid
 flowchart TD
-    A["Finite core"] --> B["Finite-observer dynamics"]
-    B --> C["Bridge observables"]
-    C --> D["Synthetic recovery"]
-    D --> E["External data adapters"]
-    E --> F["Matched baselines and covariance"]
-    F --> G["Locked predictions"]
-    G --> H["Held-out or prospective tests"]
+    A["Complete finite evidence R-001..R-011"] --> B["R-012 background equations"]
+    A --> C["R-013 physical perturbation solver"]
+    B --> D["R-014 external likelihoods"]
+    C --> D
+    D --> E["R-015 locked predictions"]
+    E --> F["R-016 model closure"]
 ```
 
-## Near-Term Priorities
+## Open blockers
 
-1. Convert Pass 003 from synthetic-only diagnostics into external-data-ready interfaces.
-2. Define data products, covariance handling, and matched baseline rules before fitting external observations.
-3. Extend perturbation-sector derivations before making structure-growth or CMB-related claims.
-4. Lock prediction-ledger entries before evaluation.
-5. Keep all claim language tied to implemented evidence.
+| Blocker | Required next evidence |
+|---|---|
+| Physical calibration | reviewed interpretation of ASH scales and state variables |
+| Microscopic physical dynamics | derivation or justified stochastic model tied to physical assumptions |
+| Physical causal structure | metric, physical light-cone, locality, or nonlocality account |
+| Bridge to observables | reviewed unit-bearing map to measurable quantities |
+| Differentiable continuum or explicit finite alternative for physical use | theorem, limit result, or stated finite-observer interpretation with physical semantics |
+| Background equations | derived external cosmology equations |
+| Perturbation equations | observable perturbation dynamics |
+| Executable cosmology solver | solver with documented parameters and outputs |
+| Synthetic recovery | recovery tests against known generated targets |
+| Matched ablations | comparisons against standard and non-ASH baselines |
+| Baseline limit | clear standard-baseline relation or failure mode |
+| Locked prediction | preregistered held-out or prospective prediction |
 
-## Stop Criteria
+## Gate rule
 
-A scientific claim should stop or downgrade when synthetic recovery fails, numerical convergence fails, a matched baseline beats the proposed bridge under equal conditions, a required calibration is missing, or a prediction was not locked before evaluation.
+A planning file, scaffold, or empty ledger does not close a science gate. A gate closes only when the repository contains the implementation, mathematical derivation or evidence, verification command, and written boundary statement.
+
+R-010 and R-011 close finite repository gates only:
+
+- R-010 supplies a synthetic bridge workbench with fiducial SI-unit proxy columns.
+- R-011 supplies a finite projective observer hierarchy with finite causal adjacency.
+- Neither closes empirical validation, physical calibration, CMB/matter spectra, external likelihoods, or locked predictions.
+
+## Where to work next
+
+- `theory/`
+- `phenomenology/`
+- `validation/`
+- `predictions/`
+- `proofs/physics-proof-obligations.md`
+- `ROADMAP.md`

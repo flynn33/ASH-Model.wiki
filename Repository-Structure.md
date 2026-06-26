@@ -1,54 +1,44 @@
 # Repository Structure
 
-The repository is organized around a verified Python reference implementation, deterministic evidence artifacts, documentation, and research boundary files.
+- `src/ash_model/` - canonical implementation
+- `tests/` - exhaustive deterministic tests
+- `config/` - normative mapping configuration
+- `proofs/` - computational certificate and hashes
+- `data/` - generated code, state, branch, simulation, ablation, and ASH-Cosmology roadmap artifacts
+- `figures/` - generated evidence figures, including finite perturbation and finite-observer hierarchy figures
+- `docs/` - specification, proof, controls, integration, and paper
+- `docs/ash-physics-validation/` - ASH-Physics proof and empirical-validation planning package
+- `docs/remediation/` - final repository-readiness and physics-readiness evidence
+- `theory/` - finite-observer postulates, dynamics, bridge maps, and equation boundaries
+- `phenomenology/` - observable-interface specifications and external-validation blockers
+- `validation/` - finite consistency gates, preregistration surfaces, and external-validation blockers
+- `predictions/` - prediction ledger and falsification criteria
+- `latex/` - manuscript source
+- `tools/` - artifact, proof, and repository verification commands
+- `wiki/` - repository-hosted wiki source
+- `CITATION.cff` - machine-readable citation metadata
 
-## Top-Level Map
-
-| Path | Purpose |
-|---|---|
-| `src/ash_model/` | Canonical package implementation |
-| `tests/` | Exhaustive, unit, regression, and repository tests |
-| `tools/` | Artifact, proof, validation, audit, and reproduction commands |
-| `scripts/` | Utility scripts and entrypoints |
-| `config/` | Versioned mapping and sector-mixing configuration |
-| `data/` | Generated and imported evidence data |
-| `figures/` | Evidence-linked figures |
-| `proofs/` | Proof certificates, theorem catalogs, manifests |
-| `docs/` | Specifications, audits, research docs, publication maps |
-| `theory/` | Finite-observer postulates and physical boundary documents |
-| `phenomenology/` | Bridge and observable specifications |
-| `validation/` | Validation programs, pass outputs, readiness status |
-| `predictions/` | Prediction-ledger mechanics and falsification criteria |
-| `wiki/` | Tracked wiki mirror in the main repository |
-
-## Package Modules
-
-| Module | Role |
-|---|---|
-| `bits.py` | Bit operations, parity, integrity bit handling |
-| `code.py` | Canonical code, decode policy, orbit operations |
-| `hypercube.py` | State enumeration, graph geometry, spectra |
-| `projection.py` | Code-orbit averaging projection |
-| `adinkra.py` | Quotient graph and Garden matrices |
-| `features.py` | Image and video feature mapping |
-| `branching.py` | Branch tree and message aggregation |
-| `reconstruction.py` | Candidate reconstruction and source-consistency scoring |
-| `pipeline.py` | End-to-end mapping pipeline |
-| `simulation.py` | Controlled simulation and ablation utilities |
-| `physics.py` | Finite-observer dynamics and sector-mixing workbench |
-| `empirical.py` | Calibration and likelihood mechanics |
-| `cosmology.py` | Dimensionless standard-baseline comparator |
-| `background_bridge.py` | Pass 003 synthetic background bridge |
-| `prediction_ledger.py` | Prediction hash-lock validation |
-
-## Publication Surfaces
+## Evidence relationships
 
 ```mermaid
-flowchart TD
-    A["Main repository"] --> B["Tracked wiki mirror: wiki/"]
-    A --> C["Docs and evidence files"]
-    B --> D["Live GitHub wiki repository"]
-    C --> D
+flowchart LR
+    SRC["src/ash_model"] --> TESTS["tests"]
+    SRC --> DATA["data"]
+    DATA --> ART["proofs/artifact-manifest.json"]
+    DATA --> MAN["data/manifests/data_manifest.json"]
+    TESTS --> CERT["proofs/computational-certificate.json"]
+    CERT --> VERIFY["tools/verify_repository.py"]
+    MAN --> VERIFY
+    WIKI["wiki"] --> PUB["Live GitHub wiki"]
+    DOCS["docs"] --> WIKI
 ```
 
-The tracked `wiki/` directory and the live GitHub wiki are separate surfaces. This publication updates the live wiki directly from the current main repository snapshot.
+## Publication surfaces
+
+| Surface | Purpose |
+|---|---|
+| `README.md` | repository entry point |
+| `docs/` | authoritative reports, specifications, audits, and planning packages |
+| `ROADMAP.md` | canonical roadmap tracker and completion log |
+| `wiki/` | reviewable wiki source |
+| live GitHub wiki | public wiki pages |
