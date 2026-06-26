@@ -1,17 +1,24 @@
 # License and Use
 
-See `LICENSE` for the authoritative license text and `CITATION.cff` for citation metadata.
+ASH Model is published under the license file in the repository. Use the repository `LICENSE` as the authoritative license text.
 
-## Practical use
+## Citation
 
-The repository may be used to:
+For academic use, cite the project metadata in `CITATION.cff`:
 
-- inspect finite ASH mathematics;
-- run deterministic tests and proof checks;
-- regenerate data artifacts and validate figure hashes;
-- study the finite-observer ASH-Physics layer;
-- prepare future science work against explicit blockers.
+```text
+James Daley. Adinkra-Stabilized Hypercube Model: Canonical Computational Specification and Reference Implementation, version 1.1.0.
+```
+
+## Practical Use
+
+Permitted use should preserve claim boundaries:
+
+- cite finite algebra results as finite algebra results;
+- cite simulations as controlled reference simulations;
+- cite Pass 003 as synthetic diagnostics;
+- do not cite open roadmap items as completed results.
 
 ## Boundary
 
-Do not cite the repository as empirical confirmation of physical cosmology. Cite it as a finite mathematical and computational reference implementation unless and until the external science gates are completed.
+This wiki is not a replacement for the repository license, proof certificate, or source files. When in doubt, use repository files as the source of truth.

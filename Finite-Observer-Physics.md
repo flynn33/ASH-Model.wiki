@@ -1,36 +1,86 @@
 # Finite-Observer Physics
 
-ASH-Physics v0.2 is a conservative finite-state layer built over the verified ASH kernel.
+ASH-Physics v0.2 adds a conservative finite-observer interpretation over the verified finite ASH kernel. It is a closed finite stochastic layer, not a completed physical cosmology.
 
-## Implemented finite layer
+## State Ontology
 
-| Item | Status |
+A local physical state is a parity-valid ASH state:
+
+```text
+x = (x_1, ..., x_9) in F_2^9
+x_9 = x_1 xor ... xor x_8
+```
+
+The admissible physical state space has 256 states. A finite observer is represented by a probability law `rho` over those states.
+
+## Baseline Dynamics
+
+The baseline microscopic evolution is the lazy pair-flip Markov kernel:
+
+```text
+K_p(x, y) = probability of staying fixed or flipping one unordered coordinate pair
+```
+
+Properties verified in the repository:
+
+| Property | Status |
 |---|---|
-| Admissible physical state space | 256 parity-valid states |
-| Microscopic update | lazy pair-flip Markov kernel |
-| Continuous-time form | finite generator |
-| Event graph | finite pair-flip graph |
-| Background surrogate | Hamming-weight lumping |
-| Perturbation layer | bounded lazy pair-flip mode factors |
-| Observables | dimensionless internal vector |
-| Calibration | explicit affine contract for future unit-bearing quantities |
-| Prediction ledger | hash-lock mechanics without locked entries |
+| Preserves parity-valid state space | Verified |
+| Stochastic row sums | Verified |
+| Symmetric transition matrix | Verified |
+| Uniform stationary law | Verified |
+| Continuous-time generator row sums | Verified |
+| Pair-flip graph degree | 36 |
+| Pair-flip graph edge count | 4,608 |
+| Pair-flip Laplacian spectral gap | 16 |
+
+## Bridge Observables
+
+The implemented bridge returns dimensionless finite-observer quantities:
+
+```text
+mean_hamming_weight(rho) = sum_x rho(x) |x|
+order_parameter(rho) = 1 - 2 mean_hamming_weight(rho) / 9
+entropy_bits(rho) = -sum_x rho(x) log2 rho(x)
+parity_valid_probability(rho) = sum_{x admissible} rho(x)
+```
+
+These are deterministic internal observables. They do not yet carry SI units or map directly to telescope, laboratory, or gravitational data products.
+
+## Background Lumping
+
+The finite background equation is the exact Hamming-weight lumping of the pair-flip dynamics. The even-weight levels are:
+
+```text
+0, 2, 4, 6, 8
+```
+
+The proof certificate reports shell degeneracies:
+
+```text
+[1, 36, 126, 84, 9]
+```
+
+Uniform background moments are exactly checked, including mean Hamming weight `4.5`, variance `2.25`, order parameter `0.0`, and entropy `8.0` bits.
+
+## Finite Perturbation Factors
+
+The perturbation layer uses bounded lazy pair-flip mode factors. These are finite spectral factors of the pair-flip transition operator and should not be described as continuum metric perturbations.
+
+## Current Extensions
+
+```mermaid
+flowchart LR
+    A["Parity-valid 256-state law"] --> B["Pair-flip kernel"]
+    B --> C["Hamming-weight background"]
+    B --> D["Mode factors"]
+    B --> E["Sector-mixing workbench"]
+    C --> F["Background bridge diagnostics"]
+```
+
+- [ASH Physics Sector Mixing](ASH-Physics-Sector-Mixing) records pass 002.
+- [Background Bridge Pass 003](Background-Bridge-Pass-003) records pass 003 synthetic recovery and diagnostics.
 
 ## Boundary
 
-This layer is finite and dimensionless. It is not a unit-bearing spacetime theory, not a metric derivation, not an external-data likelihood result, and not an empirical cosmology claim.
-
-## Implementation evidence
-
-- `src/ash_model/physics.py`
-- `src/ash_model/empirical.py`
-- `src/ash_model/cosmology.py`
-- `tests/test_physics.py`
-- `tests/test_empirical_bridge.py`
-- `tests/test_cosmology.py`
-- `theory/`
-- `phenomenology/`
-
-## Open transition
-
-The next scientific step is not more repository scaffolding. It is a reviewed physical bridge from finite ASH states to unit-bearing observables, followed by external datasets, covariance models, matched baselines, and frozen predictions.
+The finite-observer layer proves internal consistency. It does not derive physical spacetime, a metric, an equation of state, a quantum Born rule, or external cosmological observations.

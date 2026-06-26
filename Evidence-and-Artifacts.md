@@ -1,45 +1,68 @@
 # Evidence and Artifacts
 
-This page describes how repository evidence is generated and checked.
+ASH keeps evidence files in the repository so claims can be traced to deterministic code, proof certificates, data files, figures, manifests, and tests.
 
-## Artifact policy
+## Evidence Stack
 
 ```mermaid
 flowchart TD
-    A["tools/generate_artifacts.py"] --> B["Regenerate deterministic data"]
-    A --> C["Verify tracked figure files by hash"]
-    B --> D["proofs/artifact-manifest.json"]
-    C --> D
-    E["tools/build_manuscript.py"] --> F["proofs/manuscript-manifest.json"]
+    A["Source code"] --> B["Generated data files"]
+    A --> C["Proof certificate"]
+    A --> D["Figures"]
+    B --> E["Artifact manifest"]
+    C --> F["Repository verification"]
+    D --> F
+    E --> F
+    F --> G["Wiki and documentation claims"]
 ```
 
-The default generator does not redraw tracked PNG figures. It verifies their committed bytes and records them in `proofs/artifact-manifest.json`. Use `--refresh-figures` only when intentionally updating the tracked figure files.
-
-## Generated data
+## Core Evidence Files
 
 | Path | Role |
 |---|---|
-| `data/codewords.csv` | all messages, codewords, weights, and syndromes |
-| `data/ash-state-reference.csv` | all 512 states and decoder/orbit metadata |
-| `data/branch-topology.json` | depth-4 bounded branch topology |
-| `data/simulation-results.csv` | seeded terminal simulation sample |
-| `data/simulation-metadata.json` | simulation parameters and interpretation |
-| `data/ablation-results.csv` | matched controls and ablations |
+| `proofs/computational-certificate.md` | Human-readable proof certificate |
+| `proofs/computational-certificate.json` | Machine-readable proof certificate |
+| `proofs/artifact-manifest.json` | Hashes for generated data and figures |
+| `proofs/manuscript-manifest.json` | Manuscript source-input manifest |
+| `data/ash-state-reference.csv` | All 512 states and metadata |
+| `data/codewords.csv` | All 16 canonical codewords and syndromes |
+| `data/branch-topology.json` | Complete depth-4 branch topology |
+| `data/ablation-results.csv` | Controlled simulation ablations |
+| `validation/background_bridge/pass_003/outputs/validation_summary.json` | Pass 003 diagnostics |
 
-## Figures
+## Figure Set
 
-| Path | Role |
+| Figure | Meaning |
 |---|---|
-| `figures/hypercube-3d-projection.png` | deterministic projection of Q9 vertices |
-| `figures/adinkra-graph-colored.png` | Garden-algebra Adinkra layer |
-| `figures/single-bit-error.png` | strict decoder recovery example |
-| `figures/simulation-histogram.png` | controlled ablation plot |
-| `figures/branch-topology.png` | bounded branch topology |
+| `figures/hypercube-3d-projection.png` | Visual projection of finite hypercube structure |
+| `figures/adinkra-graph-colored.png` | Colored Adinkra quotient visualization |
+| `figures/branch-topology.png` | Branch topology view |
+| `figures/single-bit-error.png` | Decoder error-neighborhood visualization |
+| `figures/simulation-histogram.png` | Controlled simulation histogram |
+| `figures/simulation-histogram-generated.png` | Regenerated histogram artifact |
+| `figures/ash-physics-sector-mixing/*.png` | Sector-mixing pass 002 diagnostics |
 
-## Verification commands
+## Artifact Policy
+
+Artifacts support claims only when they are versioned, reproducible, and linked to a verification command. A stale image, unchecked CSV, or copied summary should not be treated as evidence.
+
+## Rebuild Commands
 
 ```bash
 python tools/generate_artifacts.py
+python tools/build_manuscript.py
+python tools/run_proof_suite.py
 python tools/check_generated_outputs.py . --include-manuscript
 python tools/verify_repository.py
 ```
+
+## Citation Boundary
+
+When citing the repository, identify which layer the evidence supports:
+
+| Evidence type | Supports | Does not support |
+|---|---|---|
+| Proof certificate | Finite algebra and finite-observer consistency | External physical validation |
+| Controlled simulation | Deterministic implementation behavior | Unique cosmological mechanism |
+| Sector-mixing data | Finite workbench behavior | Measured physical mixing constant |
+| Background bridge output | Synthetic recovery diagnostics | Observed cosmology |

@@ -1,41 +1,63 @@
 # ASH Model Wiki
 
-The Adinkra-Stabilized Hypercube Model is a finite-state reference framework for verified 9-bit hypercube mathematics, a parity-explicit `[9,4,4]` code, Adinkra/Garden algebra checks, deterministic state mapping, controlled evidence artifacts, and a conservative finite-observer physics layer.
+Welcome to the public technical wiki for the Adinkra-Stabilized Hypercube Model (ASH Model). This wiki summarizes the current merged repository state from `main` commit `b6bd95655cbb1bd4d6f8b438cc2107df76deb94c` and reference implementation version `1.1.0`.
 
-## Current status
+ASH is a finite-state reference framework built around a 9-bit hypercube, a parity-explicit doubly-even `[9,4,4]` code, Adinkra quotient structure, deterministic image/video state mapping, exhaustive proof checks, and a conservative finite-observer physics layer. The newest merged work adds sector-mixing resolution pass 002 and background-bridge pass 003 synthetic diagnostics.
 
-| Layer | Status | Evidence |
+## Current Status
+
+| Area | Current repository status | Primary evidence |
 |---|---|---|
-| Finite ASH mathematics | Verified | `proofs/computational-certificate.json`, `tests/` |
-| Mapping and pipeline semantics | Verified reference implementation | `src/ash_model/`, `config/ash_mapping_v1.json` |
-| Evidence artifacts | Hash-bound and repository-checked | `proofs/artifact-manifest.json` |
-| ASH-Physics finite-observer layer | Implemented finite-state theory | `src/ash_model/physics.py`, `tests/test_physics.py` |
-| Physical cosmology | Open science work | `docs/remediation/physics-readiness.json` |
-| Locked predictions | Not yet present | `predictions/prediction-ledger.json` |
+| Finite ASH mathematics | Verified finite algebra | `proofs/computational-certificate.md`, `tests/test_code.py`, `tests/test_projection_adinkra.py` |
+| State mapping pipeline | Deterministic reference implementation | `src/ash_model/`, `config/ash_mapping_v1.json`, `tests/test_features.py` |
+| Finite-observer physics | Implemented finite-state stochastic layer | `src/ash_model/physics.py`, `tests/test_physics.py` |
+| Sector mixing | Implemented finite payload-sector workbench | `tests/test_sector_mixing.py`, `proofs/sector-mixing-resolution.md` |
+| Background bridge | Synthetic recovery and diagnostics only | `src/ash_model/background_bridge.py`, `validation/background_bridge/pass_003/` |
+| Prediction ledger | Locking mechanics present; no external prediction locked | `predictions/prediction-ledger.json`, `tests/test_prediction_ledger.py` |
+| External cosmology | Open research gate | `docs/ash-cosmology/background-bridge/pass-003/SCIENTIFIC_STATUS.md` |
 
-## Reading map
+## Repository Snapshot
+
+| Snapshot item | Value |
+|---|---:|
+| Tracked files read for this publication | 282 |
+| Text files | 271 |
+| Binary files | 11 |
+| Snapshot bytes | 5,749,491 |
+| Test files | 17 |
+| Collected test items | 104 |
+| Live wiki target | `ASH-Model.wiki` on `master` |
+
+## Orientation Map
 
 ```mermaid
 flowchart TD
-    A["Start: verified finite core"] --> B["Mathematical Framework"]
-    B --> C["Finite-Observer Physics"]
-    C --> D["Evidence and Artifacts"]
-    D --> E["Validation and Data Audit"]
-    E --> F["Science Roadmap"]
+    H["F_2^9 state space"] --> P["Parity-valid 256-state hyperplane"]
+    P --> C["Doubly-even rank-4 code"]
+    C --> Q["Code orbits and quotient structure"]
+    Q --> G["Adinkra and Garden checks"]
+    P --> K["Finite-observer pair-flip dynamics"]
+    K --> S["Sector-mixing workbench"]
+    K --> B["Background bridge diagnostics"]
+    B --> O["Open external validation gates"]
 ```
 
-## Core facts
+## First Reading Path
 
-- The state space is `F_2^9`, with 512 states.
-- The application-valid hyperplane has 256 parity-valid states.
-- Coordinate 9 is an active parity/integrity coordinate.
-- The rank-four code is doubly even with parameters `[9,4,4]`.
-- The nine-dimensional code is not self-dual.
-- Puncturing the invariant coordinate yields a self-dual doubly-even `[8,4,4]` code.
-- Single-bit correction is a decoder result, not an automatic simulation effect.
-- Bell-shaped Hamming histograms are controlled finite-hypercube baselines, not standalone evidence for physical cosmology.
+1. Start with [Introduction to ASH Model](Introduction-to-ASH-Model) for the claim boundary.
+2. Read [Mathematical Framework](Mathematical-Framework) for the finite algebra.
+3. Read [Finite-Observer Physics](Finite-Observer-Physics) for the implemented stochastic layer.
+4. Read [ASH Physics Sector Mixing](ASH-Physics-Sector-Mixing) for pass 002.
+5. Read [Background Bridge Pass 003](Background-Bridge-Pass-003) for synthetic diagnostics and remaining blockers.
+6. Use [Validation and Data Audit](Validation-and-Data-Audit) before citing any result.
 
-## Verification quick start
+## Visual Summary
+
+![Hypercube projection](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/hypercube-3d-projection.png)
+
+![Adinkra graph](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/adinkra-graph-colored.png)
+
+## Verification Quick Start
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -46,4 +68,6 @@ python -m pytest
 python tools/verify_repository.py
 ```
 
-The strongest current summary is `docs/final-live-repository-audit.md`.
+## Claim Boundary
+
+The repository verifies the finite ASH algebra, executable mapping semantics, finite-observer stochastic mechanics, sector-mixing workbench, and synthetic background-bridge diagnostics. It does not establish observed spacetime dynamics, measured cosmology, quantum measurement, a unit-bearing bridge to external data, or locked prospective predictions.

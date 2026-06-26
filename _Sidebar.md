@@ -10,6 +10,8 @@
 
 - [[Mathematical Framework|Mathematical-Framework]]
 - [[Finite-Observer Physics|Finite-Observer-Physics]]
+- [[ASH Physics Sector Mixing|ASH-Physics-Sector-Mixing]]
+- [[Background Bridge Pass 003|Background-Bridge-Pass-003]]
 - [[Evidence and Artifacts|Evidence-and-Artifacts]]
 - [[Hypercube and Adinkra Guide|Hypercube-and-Adinkra-Visual-Guide]]
 - [[Visual Model Atlas|Visual-Model-Atlas]]
@@ -20,8 +22,8 @@
 - [[Validation and Data Audit|Validation-and-Data-Audit]]
 - [[Consistency Checklist|Consistency-Checklist]]
 - [[Science Roadmap|Science-Roadmap]]
-- [[ASH Cosmology Branch-Centered Roadmap|ASH-Cosmology-Branch-Centered-Roadmap]]
-- [[ASH Cosmology Branch Correction Lock|ASH-Cosmology-Branch-Correction-Lock]]
+- [[Branch-Centered Roadmap|ASH-Cosmology-Branch-Centered-Roadmap]]
+- [[Branch Correction Lock|ASH-Cosmology-Branch-Correction-Lock]]
 
 ## Repository
 

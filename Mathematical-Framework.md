@@ -1,53 +1,77 @@
 # Mathematical Framework
 
-## State space
+The mathematical core is finite, executable, and exhaustively checked. It starts with a 9-bit hypercube and distinguishes the application integrity hyperplane from the full state space.
 
-The base state space is the binary hypercube:
-
-```text
-F_2^9 = {0,1}^9
-```
-
-It has 512 states and degree 9 at every vertex. The application-valid hyperplane is defined by the parity relation:
+## State Space
 
 ```text
-x9 = x1 xor x2 xor x3 xor x4 xor x5 xor x6 xor x7 xor x8
+Omega_full = F_2^9
+|Omega_full| = 512
+
+Omega_valid = {x in F_2^9 : x_9 = x_1 xor ... xor x_8}
+|Omega_valid| = 256
 ```
 
-This hyperplane has 256 states.
+Coordinates 1 through 8 are payload coordinates. Coordinate 9 is active parity and integrity state, not an unused decoration.
 
-## Code layer
+## Canonical Code
 
-The canonical transform code is a rank-four doubly-even binary linear code with parameters `[9,4,4]`.
-
-| Property | Result |
-|---|---|
+| Property | Value |
+|---|---:|
+| Code parameters | `[9,4,4]` |
+| Rank | 4 |
 | Codewords | 16 |
 | Minimum distance | 4 |
 | Weight distribution | `{0:1, 4:14, 8:1}` |
-| Nine-dimensional self-duality | false |
-| Punctured code | self-dual doubly-even `[8,4,4]` |
+| Doubly even | true |
+| Self-dual in `F_2^9` | false |
+| Punctured `[8,4,4]` self-dual | true |
 
-## Decoder policy
+The verified correction is that the nine-dimensional code is not self-dual. Self-duality applies only after puncturing the invariant coordinate to obtain the `[8,4,4]` quotient layer.
 
-Single-bit correction is guaranteed only through the strict decoder over codewords or known affine-orbit anchors. Two-bit codeword corruptions are rejected by policy.
+## Decoder Policy
 
-## Projection and quotient
+The decoder accepts exact codewords and guaranteed one-bit corruptions of codewords or known affine-orbit states. Tested two-bit codeword corruptions are rejected by policy.
 
-The code-orbit averaging operator is idempotent:
+| Check | Current certificate value |
+|---|---:|
+| Full-state exact/corrected outcomes | 16 exact, 144 corrected |
+| Full-state uncorrectable outcomes | 352 |
+| Single-bit corrections checked | 144 |
+| Two-bit corruptions rejected | 576 |
+| Affine one-bit recoveries checked | 36,864 |
+
+## Projection
+
+Code-orbit averaging defines an exact idempotent projection:
 
 ```text
+T(f)(x) = (1 / |C|) sum_{c in C} f(x + c)
 T^2 = T
 ```
 
-The punctured quotient gives the 16-vertex `Q8/C8` Adinkra layer with exact integer Garden matrices.
+The proof certificate reports zero projection idempotence residual and confirms code-invariant output.
 
-## Evidence
+## Adinkra and Garden Layer
 
-The authoritative proof record is:
+Puncturing the invariant coordinate gives a 16-vertex `Q8/C8` quotient. The Garden matrices satisfy exact integer identities, and the quotient-to-matrix isomorphism is verified.
 
-- `proofs/computational-certificate.json`
-- `proofs/computational-certificate.md`
-- `tests/test_bits_hypercube.py`
+```mermaid
+flowchart TD
+    A["Q9 full cube: 512 states"] --> B["Parity-valid hyperplane: 256 states"]
+    B --> C["Rank-4 code orbits"]
+    C --> D["16 finite quotient classes"]
+    D --> E["Q8/C8 Adinkra quotient"]
+    E --> F["Garden matrix identities"]
+```
+
+## Evidence Files
+
+- `src/ash_model/code.py`
+- `src/ash_model/hypercube.py`
+- `src/ash_model/projection.py`
+- `src/ash_model/adinkra.py`
 - `tests/test_code.py`
+- `tests/test_bits_hypercube.py`
 - `tests/test_projection_adinkra.py`
+- `proofs/computational-certificate.md`

@@ -1,6 +1,33 @@
 # ASH Cosmology Branch-Centered Roadmap
 
-> Repository wiki mirror page generated from `docs/ash-cosmology/branch-centered-roadmap/v0.2/human-readable/10_FULL_BRANCH_CENTERED_ROADMAP.md`.
+This page preserves the full branch-centered roadmap while aligning it with the current merged repository state. The roadmap is a research specification, not a completed physical theory.
+
+## Current Merged-State Alignment
+
+| Repository layer | Current status | Roadmap implication |
+|---|---|---|
+| Local finite ASH kernel | Verified in `proofs/computational-certificate.md` | Use as the local integrity alphabet |
+| Finite-observer physics | Implemented in `src/ash_model/physics.py` | Provides a finite stochastic substrate, not external cosmology |
+| Sector-mixing pass 002 | Implemented as a finite workbench | Supports payload-sector refresh mechanics within the finite layer |
+| Background bridge pass 003 | Synthetic diagnostics only | Useful for recovery tests, not observational validation |
+| Prediction ledger | Mechanics present, entries empty | Future predictions must be locked before evaluation |
+
+## Roadmap Position
+
+```mermaid
+flowchart TD
+    A["Verified local state kernel"] --> B["Branch history layer"]
+    B --> C["Measure or amplitude law"]
+    C --> D["Commitment and observation rule"]
+    D --> E["Branch-to-spacetime bridge"]
+    E --> F["Synthetic recovery"]
+    F --> G["Matched external validation"]
+    G --> H["Locked prospective predictions"]
+```
+
+## Current Boundary
+
+The repository currently supports the local finite kernel, finite-observer mechanics, sector-mixing workbench, and synthetic background-bridge diagnostics. It does not yet supply a completed branch-to-geometry theorem, external likelihood suite, or locked scientific prediction.
 
 # ASH Cosmology Branch-Centered Roadmap — Full Research Specification
 

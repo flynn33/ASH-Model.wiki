@@ -1,39 +1,49 @@
 # Visual Model Atlas
 
-The repository tracks figures as evidence artifacts. They are not decorative outputs; they are hash-bound in `proofs/artifact-manifest.json`.
+The visual atlas gives a fast route from images to repository evidence. Each image should be read together with its source file and verification command.
 
-## Figure roles
+## Atlas
 
-| Figure | Role |
-|---|---|
-| `figures/hypercube-3d-projection.png` | finite Q9 projection |
-| `figures/adinkra-graph-colored.png` | quotient and Garden-algebra visual |
-| `figures/single-bit-error.png` | strict decoder example |
-| `figures/simulation-histogram.png` | controlled ablation comparison |
-| `figures/branch-topology.png` | bounded branch topology |
+| Visual | Repository path | Primary interpretation |
+|---|---|---|
+| Hypercube projection | `figures/hypercube-3d-projection.png` | Finite state geometry orientation |
+| Adinkra graph | `figures/adinkra-graph-colored.png` | Quotient and Garden layer orientation |
+| Branch topology | `figures/branch-topology.png` | Depth-4 branch tree structure |
+| Single-bit error | `figures/single-bit-error.png` | Decoder neighborhood illustration |
+| Simulation histogram | `figures/simulation-histogram.png` | Controlled finite-hypercube occupancy baseline |
+| Sector mass over time | `figures/ash-physics-sector-mixing/sector_mass_vs_time.png` | Payload-sector refresh behavior |
+| Spectral gap versus epsilon | `figures/ash-physics-sector-mixing/gap_vs_epsilon.png` | Sector-mixing workbench spectrum |
+| Total variation convergence | `figures/ash-physics-sector-mixing/tv_convergence.png` | Convergence diagnostic for the workbench |
 
-## Refresh rule
+## Hypercube Projection
 
-Default generation verifies committed figure bytes:
+![Hypercube projection](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/hypercube-3d-projection.png)
 
-```bash
-python tools/generate_artifacts.py
-```
+## Branch Topology
 
-Only redraw tracked figures intentionally:
+![Branch topology](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/branch-topology.png)
+
+## Simulation Histogram
+
+![Simulation histogram](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/simulation-histogram.png)
+
+## Sector Mixing Diagnostics
+
+![Sector mass over time](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/ash-physics-sector-mixing/sector_mass_vs_time.png)
+
+![Gap versus epsilon](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/ash-physics-sector-mixing/gap_vs_epsilon.png)
+
+![Total variation convergence](https://raw.githubusercontent.com/flynn33/ASH-Model/main/figures/ash-physics-sector-mixing/tv_convergence.png)
+
+## Refresh Rule
+
+If code, data, or figure source changes, refresh artifacts intentionally and verify hashes:
 
 ```bash
 python tools/generate_artifacts.py --refresh-figures
+python tools/check_generated_outputs.py . --include-manuscript
 ```
 
-Then rerun:
+## Boundary
 
-```bash
-python tools/build_manuscript.py
-python tools/run_proof_suite.py
-python tools/verify_repository.py
-```
-
-## Claim boundary
-
-A visual can illustrate a verified finite object or controlled experiment. A visual does not establish external physical validation by itself.
+Figures help communicate structure. They do not upgrade synthetic diagnostics into external validation, and they do not substitute for the proof certificate or tests.

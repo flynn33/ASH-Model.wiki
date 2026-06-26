@@ -1,34 +1,46 @@
 # Contributing Guidelines
 
-Use the repository's `CONTRIBUTING.md` and pull request template as the source of truth.
+Contributions should preserve the repository's finite proof discipline, deterministic evidence policy, and explicit scientific boundaries.
 
-## Required process
+## Required Process
 
-1. Keep changes scoped.
-2. Update documentation when behavior, commands, paths, artifacts, or claims change.
-3. Regenerate affected evidence.
-4. Run validation commands.
-5. Keep empirical and physical claims within the evidence actually present.
+1. Read the relevant source files and adjacent tests before editing.
+2. Keep changes scoped to the requested area.
+3. Add or update tests when behavior changes.
+4. Refresh generated artifacts when source outputs change.
+5. Run the strongest practical verification commands.
+6. Keep claim language aligned with evidence.
 
-## Validation commands
+## Validation Commands
 
 ```bash
 python -m pip install -e ".[dev]"
 python tools/generate_artifacts.py
-python tools/build_manuscript.py
 python tools/run_proof_suite.py
 python -m pytest
 python tools/verify_repository.py
+git diff --check
 ```
 
-## Pull request metadata
+Add area-specific checks when relevant:
 
-The pull request template requires:
+| Area | Extra command |
+|---|---|
+| Sector mixing | `python tools/reproduce_sector_mixing.py --output-dir .` |
+| Background bridge | `python tools/run_background_bridge_validation.py` |
+| JSON assets | `python tools/validate_json_assets.py .` |
+| Manuscript and figures | `python tools/check_generated_outputs.py . --include-manuscript` |
 
-- change class;
-- release impact;
-- breaking-change status;
-- commands and results;
-- limitations.
+## Pull Request Metadata
 
-Documentation-only changes should still identify whether they alter public interpretation or only align existing surfaces.
+A change summary should state:
+
+- what changed;
+- which files contain the implementation;
+- which verification commands ran;
+- what remains out of scope;
+- whether science blockers remain open.
+
+## Claim Policy
+
+Do not upgrade scope in prose. A feature is implemented only when code, tests, and evidence files exist. A physical or cosmological claim is validated only when the external validation gates have passed.

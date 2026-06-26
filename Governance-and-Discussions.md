@@ -1,28 +1,32 @@
 # Governance and Discussions
 
-## Governance surfaces
+This page summarizes repository governance surfaces that affect published claims, evidence, and documentation.
 
-| Surface | File |
+## Governance Surfaces
+
+| Surface | Purpose |
 |---|---|
-| Contribution process | `CONTRIBUTING.md` |
-| Pull request template | `.github/pull_request_template.md` |
-| Code of conduct | `CODE_OF_CONDUCT.md` |
-| Discussion response policy | `docs/governance/github_automation_agents.md` |
-| Moderation policy | `docs/governance/discussion_moderation_policy.md` |
-| Workflow definitions | `.github/workflows/` |
+| Pull requests | Review code, docs, evidence, and verification output |
+| Issues and discussions | Track research questions, blockers, and design choices |
+| Wiki | Publish public-facing technical orientation |
+| Proof and validation files | Anchor claims to reproducible evidence |
+| Prediction ledger | Register future predictions before evaluation |
 
-## Pull request lifecycle
+## Pull Request Lifecycle
 
 ```mermaid
-flowchart TD
-    A["Scope change"] --> B["Update code, data, docs, or wiki"]
-    B --> C["Run repository validation"]
-    C --> D["Open pull request"]
-    D --> E["CI checks"]
-    E --> F["Review"]
-    F --> G["Merge or revise"]
+flowchart LR
+    A["Scope change"] --> B["Edit source"]
+    B --> C["Run verification"]
+    C --> D["Review diff"]
+    D --> E["Publish branch"]
+    E --> F["Merge after checks"]
 ```
 
-## Documentation rule
+## Documentation Rule
 
-If a change affects commands, outputs, generated evidence, finite-theory status, science blockers, or public claims, update README, docs, changelog, and wiki source together.
+Documentation must describe what the current repository supports. Roadmaps, postulates, and future work should remain clearly separated from implemented and verified results.
+
+## Discussion Rule
+
+Open research questions are allowed and useful. They should be recorded as questions or blockers until code, tests, data, and validation evidence support a stronger status.

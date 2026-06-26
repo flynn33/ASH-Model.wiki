@@ -1,29 +1,35 @@
 # Theoretical Applications
 
-ASH is most useful as a finite testbed for ideas connecting binary geometry, code actions, quotient structure, deterministic mapping, and controlled finite-observer dynamics.
+ASH is best used as a finite mathematical and computational scaffold. The current repository supports finite-state analysis and carefully bounded research planning.
 
-## Appropriate uses
+## Appropriate Uses
 
-| Direction | Current support |
+| Use | Supported by |
 |---|---|
-| finite code geometry | verified |
-| hypercube shell analysis | verified |
-| Adinkra quotient checks | verified |
-| deterministic mapping semantics | implemented and tested |
-| finite-observer stochastic dynamics | implemented and tested |
-| external physical cosmology | open research |
+| Finite code and hypercube research | Verified algebra and proof certificate |
+| Deterministic image/video state mapping | Mapping pipeline and configuration tests |
+| Branch-topology experiments | Branching and reconstruction modules |
+| Finite stochastic dynamics | Pair-flip kernel and background lumping |
+| Sector-mixing workbench experiments | Pass 002 implementation and evidence |
+| Synthetic background diagnostics | Pass 003 bridge and validation output |
+| Prediction workflow design | Hash-lock ledger mechanics |
 
-## Future science work
+## Research Hypotheses
 
-Future theoretical applications require:
+The repository contains interpretive postulates and branch-centered cosmology roadmap files. These are useful for directing research, but they are not external validation results.
 
-- explicit state-to-observable bridge maps;
-- unit choices and dimensional analysis;
-- derived physical equations;
-- synthetic recovery;
-- matched standard baselines;
-- frozen predictions before held-out validation.
+## Required Upgrade Path
+
+```mermaid
+flowchart TD
+    A["Finite theorem"] --> B["Bridge definition"]
+    B --> C["Calibration constants"]
+    C --> D["External data likelihood"]
+    D --> E["Matched baseline"]
+    E --> F["Locked prediction"]
+    F --> G["Held-out evaluation"]
+```
 
 ## Boundary
 
-The repository supports finite theorem and implementation claims. It does not convert analogy into empirical confirmation.
+The current implementation can motivate physical hypotheses, but it does not prove that ASH states are spacetime events, matter fields, quantum states, or observed cosmological structure.

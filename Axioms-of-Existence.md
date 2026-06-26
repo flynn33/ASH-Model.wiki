@@ -1,22 +1,32 @@
 # Axioms of Existence
 
-`axioms-of-existence.json` records the interpretive axiom layer. These axioms provide vocabulary for relation, compressibility, persistence, erasure cost, and self-reference.
+The Axioms of Existence are interpretive postulates stored in `axioms-of-existence.json`. They organize conceptual and narrative work, but they are not consequences proved by the finite code, simulations, or existing physical evidence.
 
-## Status
+## Postulate Summary
 
-The axiom layer is interpretive. It does not replace finite proofs, executable validation, or empirical evidence.
+| ID | Name | Status |
+|---|---|---|
+| A1 | Relational existence | Interpretive postulate |
+| A2 | Structural compressibility | Interpretive postulate |
+| A3 | Multi-scale persistence | Interpretive postulate |
+| A4 | Energetic cost of erasure | Interpretive postulate |
+| A5 | Self-reference for consciousness | Interpretive postulate |
 
 ## Relationship to ASH
 
+The finite ASH repository can represent states, relations, code actions, branch structures, and finite observer laws. The Axioms of Existence use that vocabulary to frame broader ontology and narrative hypotheses.
+
 ```mermaid
 flowchart LR
-    A["Relations"] --> H["Hypercube graph"]
-    B["Compressibility"] --> C["Code structure"]
-    D["Persistence"] --> P["Stable finite distributions"]
-    E["Erasure cost"] --> N["Noise and information framing"]
-    F["Self-reference"] --> I["Interpretive ontology"]
+    A["Finite ASH state language"] --> B["Relations and patterns"]
+    B --> C["Interpretive postulates"]
+    C --> D["Narrative and philosophical applications"]
 ```
 
-## Reading rule
+## Reading Rule
 
-Use the axiom file to understand the conceptual language of the project. Use the proof certificate, tests, and validation artifacts to evaluate executable claims.
+Do not cite these axioms as empirical cosmology, consciousness science, identity theory, or survival evidence. They are labeled research hypotheses and interpretive definitions.
+
+## Evidence Boundary
+
+The proof certificate does not prove the axioms. It proves the finite algebraic and computational substrate on which these interpretive ideas can be expressed.

@@ -1,41 +1,33 @@
 # ASH Cosmology Branch Correction Lock
 
-> Repository wiki mirror page generated from `docs/ash-cosmology/branch-centered-roadmap/v0.2/human-readable/11_BRANCH_CORRECTION_LOCK.md`.
+This page records the current correction lock for ASH Cosmology framing.
 
-# Branch-Centered Correction Lock
+## Locked Correction
 
-## Locked correction
-
-ASH Cosmology must not be framed as merely finite. The finite layer is the local alphabet. The leaf branches are the cosmological book of possible worlds.
+ASH Cosmology is not just the finite local state alphabet. It is the combination of:
 
 ```text
-finite local state → infinite branch histories → branch amplitudes/measures → decoherence → observer-relative commitment → emergent geometry → cosmological observables
+finite local Enneahcube state kernel
++ recursive leaf-branch universe
++ branch measure / amplitude / score law
++ commitment / observation rule
++ physical bridge to spacetime and observables
 ```
 
-## What changed
+## What Must Be Protected
 
-The earlier roadmap placed branch calculus after finite proof closure. That made branching look secondary. The corrected model puts branch histories inside the primary object:
+| Item | Protection rule |
+|---|---|
+| Finite kernel | Preserve verified `F_2^9` and `[9,4,4]` claims |
+| Branch structure | Treat branch histories as primary cosmology objects |
+| Measure law | Do not imply a probability law before it is derived and tested |
+| Observation rule | Keep commitment and observation rules explicit |
+| Physical bridge | Keep external validation blocked until data and baselines exist |
 
-\[
-\mathfrak A=(\Omega,C,D,\Gamma,\mathcal T,\mu/\psi,\mathcal C,\mathcal M,\mathcal B_\ell).
-\]
+## Research Priority
 
-## What must be protected
+Future work should build a reviewed bridge from branch histories to spacetime and observables, then test it against matched baselines and locked predictions.
 
-1. The finite Enneahcube/kernel is local, not total.
-2. Leaf branches are first-class cosmological objects.
-3. Commitment is observer-relative and need not collapse the branch tree.
-4. A many-worlds ASH claim requires branch ontology, amplitude/measure law, decoherence, and a Born-rule or replacement theorem.
-5. The physical bridge must map branch ensembles, not finite states alone.
+## Boundary
 
-## Research priority
-
-The next work should define:
-
-- branch tree \(\mathcal T_{\mathcal U_0}\);
-- leaf set \(L_t\);
-- branch measure \(\mu\) or amplitude \(\psi\);
-- decoherence functional \(\mathcal D\);
-- observer memory \(M_O\);
-- branch entropy \(S_{branch}\);
-- branch-to-geometry bridge \(\mathcal B_\ell\).
+This lock prevents scope drift. It does not by itself prove the branch-centered cosmology.
